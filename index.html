@@ -1,634 +1,671 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>💘 happy birthday · my favourite human</title>
-  <!-- fonts & romantic touches -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🎂 happy birthday · my favourite human</title>
+    <!-- fonts & icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    :root {
-      --rose: #ff8a9f;
-      --ember: #ff4b2b;
-      --deep: #1e1a2f;
-      --glass: rgba(255, 255, 255, 0.06);
-      --heartbeat: #ff416c;
-      --glow: rgba(255, 75, 92, 0.3);
-      --font-serif: 'Quicksand', sans-serif;
-      --font-display: 'Inter', sans-serif;
-    }
+        :root {
+            --rose: #ff8a9f;
+            --ember: #ff4b2b;
+            --deep: #1e1a2f;
+            --glass: rgba(255, 255, 255, 0.06);
+            --heartbeat: #ff416c;
+            --glow: rgba(255, 75, 92, 0.3);
+            --font-serif: 'Quicksand', sans-serif;
+            --font-display: 'Inter', sans-serif;
+            --ethio-green: #1eb53a;
+            --ethio-yellow: #fcdd09;
+            --ethio-red: #da121a;
+        }
 
-    body {
-      font-family: var(--font-serif);
-      background: radial-gradient(circle at 10% 30%, #231b2e, #0f0c1f);
-      color: #f0eef7;
-      text-align: center;
-      overflow-x: hidden;
-      position: relative;
-      min-height: 100vh;
-    }
+        body {
+            font-family: var(--font-serif);
+            background: radial-gradient(circle at 10% 30%, #231b2e, #0f0c1f);
+            color: #f0eef7;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
 
-    /* floating hearts background */
-    .floating-hearts {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+        /* floating Ethiopian coffee & hearts */
+        .floating-ethio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    .floating-hearts span {
-      position: absolute;
-      color: rgba(255, 120, 150, 0.25);
-      font-size: 1.8rem;
-      animation: float 20s linear infinite;
-      user-select: none;
-    }
+        .floating-ethio span {
+            position: absolute;
+            color: rgba(255, 215, 0, 0.2);
+            font-size: 2.2rem;
+            animation: floatEthio 22s linear infinite;
+            user-select: none;
+        }
 
-    @keyframes float {
-      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.8; }
-      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
-    }
+        @keyframes floatEthio {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
 
-    section {
-      padding: 5rem 1.5rem;
-      position: relative;
-      z-index: 5;
-    }
+            15% {
+                opacity: 0.5;
+            }
 
-    .hidden {
-      display: none !important;
-    }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
 
-    /* INTRO – with glitchy vibe */
-    #introScreen {
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      background: radial-gradient(ellipse at center, #1f1a30, #0b0712);
-      z-index: 100;
-      position: relative;
-    }
+        section {
+            padding: 5rem 1.5rem;
+            position: relative;
+            z-index: 5;
+        }
 
-    #introText {
-      font-size: clamp(1.8rem, 6vw, 3.2rem);
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-shadow: 0 0 10px var(--rose), 0 0 20px #ff4b2b;
-      border-right: 3px solid var(--rose);
-      white-space: nowrap;
-      overflow: hidden;
-      animation: caretBlink 0.8s step-end infinite;
-      max-width: fit-content;
-      padding: 0 1rem;
-    }
+        .hidden {
+            display: none !important;
+        }
 
-    @keyframes caretBlink {
-      50% { border-color: transparent; }
-    }
+        /* INTRO – with ethiopian flag overlay */
+        #introScreen {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: radial-gradient(ellipse at center, #1f1a30, #0b0712);
+            z-index: 100;
+            position: relative;
+        }
 
-    /* CARDS – elegant glass + reveal */
-    .card {
-      background: var(--glass);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 200, 210, 0.15);
-      border-radius: 3rem 2rem 3rem 2rem;
-      padding: 2.5rem 2rem;
-      margin: 2.5rem auto;
-      max-width: 780px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 140, 160, 0.1) inset;
-      transform: translateY(40px) scale(0.96);
-      opacity: 0;
-      transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.7s ease, box-shadow 0.4s;
-    }
+        #introText {
+            font-size: clamp(1.8rem, 6vw, 3.2rem);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--ethio-yellow), 0 0 20px var(--ethio-red);
+            border-right: 3px solid var(--ethio-green);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: caretBlink 0.8s step-end infinite;
+            max-width: fit-content;
+            padding: 0 1rem;
+            color: #fff8e7;
+        }
 
-    .card.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+        @keyframes caretBlink {
+            50% {
+                border-color: transparent;
+            }
+        }
 
-    .card:hover {
-      box-shadow: 0 40px 80px var(--glow), 0 0 0 2px rgba(255, 188, 193, 0.3) inset;
-    }
+        /* CARDS – elegant glass + reveal with ethiopian accent border */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 3rem 2rem 3rem 2rem;
+            padding: 2.5rem 2rem;
+            margin: 2.5rem auto;
+            max-width: 780px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(218, 18, 26, 0.15) inset;
+            transform: translateY(40px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.7s ease, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
 
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(2.2rem, 8vw, 4rem);
-      background: linear-gradient(135deg, #ffe6ea, #ffb6c1, #ff8a9f);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
-      filter: drop-shadow(0 4px 6px #00000050);
-    }
+        /* subtle ethiopian pattern overlay */
+        .card::before {
+            content: "☕⚱️⚱️";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            opacity: 0.02;
+            transform: rotate(15deg);
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+        }
 
-    h2 {
-      font-size: 2.2rem;
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 0.2rem 2rem;
-      border-radius: 40px;
-      backdrop-filter: blur(4px);
-      letter-spacing: -0.5px;
-    }
+        .card.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
 
-    .heart-icon {
-      color: #ff7080;
-      margin: 0 0.3rem;
-      animation: pulse 1.5s infinite;
-    }
+        .card:hover {
+            box-shadow: 0 40px 80px rgba(218, 18, 26, 0.2), 0 0 0 2px rgba(254, 223, 0, 0.3) inset;
+        }
 
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2.2rem, 8vw, 4rem);
+            background: linear-gradient(135deg, #1eb53a, #fcdd09, #da121a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 4px 6px #00000050);
+        }
 
-    input {
-      background: rgba(10, 8, 20, 0.7);
-      border: 2px solid #ff99aa;
-      border-radius: 50px;
-      padding: 1rem 2rem;
-      font-size: 1.2rem;
-      color: white;
-      text-align: center;
-      outline: none;
-      width: 220px;
-      backdrop-filter: blur(4px);
-      transition: 0.3s;
-    }
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: rgba(30, 181, 58, 0.15);
+            padding: 0.2rem 2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            letter-spacing: -0.5px;
+            border: 1px solid #fcdd0960;
+            color: #fcdd09;
+        }
 
-    input:focus {
-      border-color: #ff4b2b;
-      box-shadow: 0 0 20px #ff416c;
-    }
+        .heart-icon {
+            color: #da121a;
+            margin: 0 0.3rem;
+            animation: pulse 1.5s infinite;
+        }
 
-    button {
-      background: linear-gradient(145deg, #ff4b2b, #ff7080);
-      border: none;
-      border-radius: 60px;
-      padding: 0.9rem 2.4rem;
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: white;
-      margin: 1rem 0.5rem;
-      cursor: pointer;
-      box-shadow: 0 8px 18px #220000;
-      transition: 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
 
-    button:hover {
-      transform: scale(1.07) translateY(-3px);
-      filter: brightness(1.15);
-      box-shadow: 0 16px 30px #ff4b2b80;
-    }
+            50% {
+                transform: scale(1.2);
+            }
+        }
 
-    /* power bar becomes "love bar" */
-    .love-bar-container {
-      height: 24px;
-      width: 90%;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 40px;
-      margin: 1.5rem auto 1rem;
-      border: 1px solid #ff99aa40;
-      overflow: hidden;
-    }
+        input {
+            background: rgba(10, 8, 20, 0.7);
+            border: 2px solid #da121a;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: white;
+            text-align: center;
+            outline: none;
+            width: 220px;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+        }
 
-    .love-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ffb3b3, #ff4d6d, #ff1e4d);
-      border-radius: 40px;
-      transition: width 2.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 0 30px #ff6070;
-    }
+        input:focus {
+            border-color: #fcdd09;
+            box-shadow: 0 0 20px #1eb53a;
+        }
 
-    /* music button animated */
-    .music-btn {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      background: rgba(255, 240, 245, 0.15);
-      backdrop-filter: blur(16px);
-      padding: 0.7rem 1.6rem;
-      border-radius: 60px;
-      border: 1px solid rgba(255, 200, 210, 0.6);
-      font-weight: 600;
-      font-size: 1.1rem;
-      z-index: 99;
-      cursor: pointer;
-      box-shadow: 0 8px 20px #00000040;
-      transition: 0.3s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        button {
+            background: linear-gradient(145deg, #1eb53a, #da121a);
+            border: none;
+            border-radius: 60px;
+            padding: 0.9rem 2.4rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin: 1rem 0.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 18px #220000;
+            transition: 0.2s ease;
+            border: 1px solid #fcdd09;
+        }
 
-    .music-btn i {
-      font-size: 1.4rem;
-      color: #ffb0bb;
-    }
+        button:hover {
+            transform: scale(1.07) translateY(-3px);
+            filter: brightness(1.15);
+            box-shadow: 0 16px 30px #da121a80;
+        }
 
-    .music-btn:hover {
-      background: rgba(255, 130, 150, 0.4);
-      border-color: #ffb6c1;
-      transform: scale(1.03);
-    }
+        /* love bar with ethiopian colors */
+        .love-bar-container {
+            height: 24px;
+            width: 90%;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 40px;
+            margin: 1.5rem auto 1rem;
+            border: 1px solid #fcdd0940;
+            overflow: hidden;
+        }
 
-    /* timeline + gallery */
-    .timeline-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      text-align: left;
-      font-size: 1.3rem;
-    }
+        .love-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #1eb53a, #fcdd09, #da121a);
+            border-radius: 40px;
+            transition: width 2.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 30px #fcdd09;
+        }
 
-    .timeline-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      border-bottom: 1px dashed #ff99aa30;
-      padding-bottom: 0.8rem;
-    }
+        /* timeline + gallery */
+        .timeline-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: left;
+            font-size: 1.3rem;
+        }
 
-    .timeline-item i {
-      width: 2rem;
-      color: #ff8a9f;
-    }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px dashed #da121a60;
+            padding-bottom: 0.8rem;
+        }
 
-    /* memory polaroids */
-    .memory-wall {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-      margin: 2rem 0;
-    }
+        .timeline-item i {
+            width: 2rem;
+            color: #fcdd09;
+        }
 
-    .polaroid {
-      background: #1f1a2e;
-      padding: 0.8rem 0.8rem 1.5rem;
-      border-radius: 20px;
-      box-shadow: 0 20px 30px #00000080;
-      transform: rotate(0deg) scale(0.95);
-      transition: 0.25s;
-      border: 1px solid #ffb0bb;
-      width: 140px;
-    }
+        /* memory polaroids */
+        .memory-wall {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
 
-    .polaroid:hover {
-      transform: rotate(1deg) scale(1.02);
-      border-color: #ff99aa;
-    }
+        .polaroid {
+            background: #1f1a2e;
+            padding: 0.8rem 0.8rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 30px #00000080;
+            transform: rotate(0deg) scale(0.95);
+            transition: 0.25s;
+            border: 1px solid #fcdd09;
+            width: 140px;
+        }
 
-    .polaroid .photo {
-      height: 120px;
-      background: linear-gradient(145deg, #332e48, #1d1830);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-    }
+        .polaroid:hover {
+            transform: rotate(1deg) scale(1.02);
+            border-color: #da121a;
+        }
 
-    .polaroid .caption {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
+        .polaroid .photo {
+            height: 120px;
+            background: linear-gradient(145deg, #332e48, #1d1830);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
 
-    /* countdown pill */
-    .countdown-pill {
-      background: rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(10px);
-      padding: 0.8rem 2rem;
-      border-radius: 60px;
-      display: inline-block;
-      margin: 1rem auto 2rem;
-      border: 1px solid #ffa5b9;
-      font-size: 1.3rem;
-    }
+        .polaroid .caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
 
-    /* secret message reveal */
-    .secret-note {
-      background: rgba(20, 10, 25, 0.8);
-      border-left: 6px solid #ff8a9f;
-      border-radius: 30px 12px 30px 12px;
-      padding: 2rem;
-      font-size: 1.3rem;
-      line-height: 1.8;
-      transition: 0.4s;
-    }
+        /* countdown pill */
+        .countdown-pill {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 1rem auto 2rem;
+            border: 1px solid #1eb53a;
+            font-size: 1.3rem;
+            color: #fcdd09;
+        }
 
-    /* final vault message */
-    .final-glow {
-      font-size: 1.8rem;
-      background: linear-gradient(145deg, #ffe6ea, #ffffff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700;
-    }
+        /* secret message reveal */
+        .secret-note {
+            background: rgba(20, 10, 25, 0.9);
+            border-left: 6px solid #da121a;
+            border-radius: 30px 12px 30px 12px;
+            padding: 2rem;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            transition: 0.4s;
+            color: #f0eef7;
+        }
 
-    /* mobile */
-    @media (max-width: 550px) {
-      .card { padding: 2rem 1.2rem; }
-      h2 { font-size: 1.8rem; }
-    }
-  </style>
+        /* final vault message - ethiopian colors visible */
+        .final-glow {
+            font-size: 1.8rem;
+            background: linear-gradient(145deg, #1eb53a, #fcdd09, #da121a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            color: #000;
+            /* fallback */
+        }
+
+        /* mobile */
+        @media (max-width: 550px) {
+            .card {
+                padding: 2rem 1.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .timeline-item {
+                font-size: 1.1rem;
+            }
+
+            .polaroid {
+                width: 120px;
+            }
+        }
+
+        /* amharic word styling */
+        .amharic {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+    </style>
 </head>
+
 <body>
 
-<!-- floating background hearts (dynamic js will fill) -->
-<div class="floating-hearts" id="heartCanvas"></div>
+    <!-- floating background hearts -->
+    <div class="floating-hearts" id="heartCanvas"></div>
 
-<!-- INTRO with typing effect -->
-<div id="introScreen">
-  <div id="introText"></div>
-</div>
-
-<!-- LOGIN GATE -->
-<section id="login" class="hidden">
-  <div style="max-width: 450px; margin: 0 auto; background: rgba(0,0,0,0.3); backdrop-filter: blur(20px); border-radius: 70px; padding: 3rem 2rem;">
-    <i class="fas fa-lock" style="font-size: 3rem; color: #ff99aa; margin-bottom: 1rem;"></i>
-    <h1 style="font-size: 2.5rem;">🔐 for the person who doesn't know who Teddy Afro is:</h1>
-    <p style="margin: 1.5rem 0;">enter your birth date · DDMM</p>
-    <input type="password" id="password" placeholder="ddmm" maxlength="4" inputmode="numeric">
-    <br>
-    <button onclick="checkPassword()"><i class="fas fa-heart"></i> unlock</button>
-    <p id="error" style="color:#ffb0bb; margin-top:1.5rem; font-size:1.1rem;"></p>
-  </div>
-</section>
-
-<!-- MAIN BIRTHDAY EXPERIENCE -->
-<section id="content" class="hidden">
-
-  <!-- music control -->
-  <div class="music-btn" onclick="toggleMusic()">
-    <i class="fas fa-music"></i> <span id="musicText">our song</span>
-  </div>
-  <audio id="bgMusic" loop preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5d6f3a3baf.mp3?filename=romantic-background-112191.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- main title typed later -->
-  <h1 id="typeText"></h1>
-
-  <!-- romantic countdown -->
-  <div class="countdown-pill" id="countdown"></div>
-
-  <!-- elite stats with love bar -->
-  <div class="card">
-    <h2>🏋️‍♂️ elite human · stats</h2>
-    <div style="font-size: 1.5rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
-      <span><i class="fas fa-dumbbell heart-icon"></i> 100% discipline</span>
-      <span><i class="fas fa-fire heart-icon"></i> 200% dedication</span>
-      <span><i class="fas fa-smile heart-icon"></i> ∞ smile power</span>
+    <!-- INTRO with typing effect -->
+    <div id="introScreen">
+        <div id="introText"></div>
     </div>
-    <div class="love-bar-container">
-      <div class="love-bar-fill" id="loveBar"></div>
-    </div>
-    <p style="margin-top: 0.5rem;"><i class="fas fa-heart" style="color: #ff7080;"></i> love capacity: maximum</p>
-  </div>
 
-  <!-- origin story + memory wall (personal) -->
-  <div class="card">
-    <h2>🎬 origin story</h2>
-    <p style="font-size: 1.3rem;"><strong>mission:</strong> lunch date · <strong>plot twist:</strong> zootopia 2 in cinema 🍿</p>
-    <div style="margin: 1.8rem 0;">
-      <p>“I don’t remember the storyline.<br>I only remember thinking,<br><span style="font-size: 2rem;">✨ he’s different ✨</span>”</p>
-    </div>
-    <!-- mini gallery of imagined memories -->
-    <div class="memory-wall">
-      <div class="polaroid"><div class="photo">🍜</div><div class="caption">first ramen</div></div>
-      <div class="polaroid"><div class="photo">🎮</div><div class="caption">co-op vibes</div></div>
-      <div class="polaroid"><div class="photo">🏋️</div><div class="caption">gym motivation</div></div>
-      <div class="polaroid"><div class="photo">🎬</div><div class="caption">zootopia 2</div></div>
-    </div>
-  </div>
+    <!-- LOGIN GATE with inside joke (Teddy Afro) -->
+    <section id="login" class="hidden">
+        <div
+            style="max-width: 450px; margin: 0 auto; background: rgba(0,0,0,0.3); backdrop-filter: blur(20px); border-radius: 70px; padding: 3rem 2rem;">
+            <i class="fas fa-lock" style="font-size: 3rem; color: #ff99aa; margin-bottom: 1rem;"></i>
+            <h1 style="font-size: 2.5rem;">🔐 for the person who doesn't know who Teddy Afro is:</h1>
+            <p style="margin: 1.5rem 0;">enter your birth date · DDMM</p>
+            <input type="password" id="password" placeholder="ddmm" maxlength="4" inputmode="numeric">
+            <br>
+            <button onclick="checkPassword()"><i class="fas fa-heart"></i> unlock</button>
+            <p id="error" style="color:#ffb0bb; margin-top:1.5rem; font-size:1.1rem;"></p>
+        </div>
+    </section>
 
-  <!-- timeline of us -->
-  <div class="card">
-    <h2>🕰️ timeline of us</h2>
-    <div class="timeline-grid">
-      <div class="timeline-item"><i class="fas fa-heart"></i> <span>day 1 — butterflies at lunch</span></div>
-      <div class="timeline-item"><i class="fas fa-film"></i> <span>day 1 (later) — cinema magic</span></div>
-      <div class="timeline-item"><i class="fas fa-dumbbell"></i> <span>month 1 — gym speeches</span></div>
-      <div class="timeline-item"><i class="fas fa-infinity"></i> <span>today — still choosing you</span></div>
-    </div>
-  </div>
+    <!-- MAIN BIRTHDAY EXPERIENCE (no music) -->
+    <section id="content" class="hidden">
 
-  <!-- open when you doubt yourself (with romantic reveal) -->
-  <div class="card">
-    <h2>💌 open when you doubt yourself</h2>
-    <button onclick="showMessage()"><i class="fas fa-envelope-open"></i> open letter</button>
-    <div id="secretMessage" class="hidden secret-note" style="margin-top: 2rem;">
-      <i class="fas fa-quote-left" style="opacity: 0.6;"></i>
-      <p>Your discipline inspires me.<br>Your dedication moves me.<br>Your cheerful heart makes everything lighter.</p>
-      <p>Keep building your body.<br>Keep building your dreams.<br>I’ll always be here, cheering the loudest.</p>
-      <i class="fas fa-quote-right" style="opacity: 0.6; display: block; text-align: right;"></i>
-      <div style="margin-top: 1rem;">💪 forever your hype girl</div>
-    </div>
-  </div>
+        <!-- main title typed later -->
+        <h1 id="typeText"></h1>
 
-  <!-- final vault (most romantic) -->
-  <div class="card">
-    <h2>🔒 final vault</h2>
-    <button onclick="finalReveal()"><i class="fas fa-crown"></i> access final message</button>
-    <div id="finalMessage" class="hidden secret-note final-glow" style="margin-top:2rem; background: #1f193a; border-left-color: #ff4d6d;">
-      <p>You’re not just strong in the gym.<br>You’re strong in character.</p>
-      <p>And somehow… out of everyone in this world,<br><span style="font-size: 2.5rem;">💘 you chose me.</span></p>
-      <p style="font-size: 2.2rem; margin-top: 1rem;">Happy Birthday. I love you.</p>
-    </div>
-  </div>
-</section>
+        <!-- countdown -->
+        <div class="countdown-pill" id="countdown"></div>
 
-<script>
-  (function() {
-    // ---- floating hearts generator ----
-    const heartContainer = document.getElementById('heartCanvas');
-    for (let i = 0; i < 35; i++) {
-      let heart = document.createElement('span');
-      heart.innerHTML = ['❤️', '🧡', '💖', '💗', '💓', '❤️‍🔥'][Math.floor(Math.random() * 6)];
-      heart.style.left = Math.random() * 100 + '%';
-      heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
-      heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
-      heart.style.opacity = Math.random() * 0.4 + 0.1;
-      heartContainer.appendChild(heart);
-    }
+        <!-- elite stats with love bar (added job roles) -->
+        <div class="card">
+            <h2>📊 elite human · stats</h2>
+            <div style="font-size: 1.5rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <span><i class="fas fa-dumbbell heart-icon"></i> 100% discipline</span>
+                <span><i class="fas fa-fire heart-icon"></i> 200% dedication</span>
+                <span><i class="fas fa-smile heart-icon"></i> ∞ smile power</span>
+            </div>
+            <!-- job roles -->
+            <div
+                style="margin: 1rem 0 0.5rem; font-size: 1.4rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 60px;">
+                <i class="fas fa-briefcase heart-icon"></i> you: marketing officer · me: mobile dev
+            </div>
+            <div class="love-bar-container">
+                <div class="love-bar-fill" id="loveBar"></div>
+            </div>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-heart" style="color: #ff7080;"></i> love capacity: maximum
+            </p>
+        </div>
 
-    // ---- intro lines (more romantic) ----
-    const lines = [
-      "for my favourite eyes only...",
-      "scanning elite human... ❤️",
-      "gym energy detected 💪",
-      "accessing love protocol...",
-      "initializing birthday surprise"
-    ];
+        <!-- origin story – Ethiopian food + popcorn & chips -->
+        <div class="card">
+            <h2>🎬 origin story</h2>
+            <p style="font-size: 1.3rem;"><strong>mission:</strong> lunch date · <strong>plot twist:</strong> zootopia 2
+                in cinema 🍿</p>
+            <p style="font-size: 1.2rem; margin-top: 0.5rem; opacity: 0.9;"><i class="fas fa-utensils"></i> first date:
+                Ethiopian feast 🍛</p>
+            <p style="font-size: 1.2rem; opacity: 0.9;"><i class="fas fa-popcorn"></i> snack: popcorn + chips 🥤</p>
+            <div style="margin: 1.8rem 0;">
+                <p>“I don’t remember the storyline.<br>I only remember thinking,<br><span style="font-size: 2rem;">✨
+                        he’s different ✨</span>”</p>
+            </div>
+            <!-- mini gallery of real memories -->
+            <div class="memory-wall">
+                <div class="polaroid">
+                    <div class="photo">🇪🇹</div>
+                    <div class="caption">first injera</div>
+                </div>
+                <div class="polaroid">
+                    <div class="photo">🍿</div>
+                    <div class="caption">popcorn + chips</div>
+                </div>
+                <div class="polaroid">
+                    <div class="photo">🏋️</div>
+                    <div class="caption">gym motivation</div>
+                </div>
+                <div class="polaroid">
+                    <div class="photo">🎬</div>
+                    <div class="caption">zootopia 2</div>
+                </div>
+            </div>
+        </div>
 
-    let i = 0;
-    const introEl = document.getElementById("introText");
+        <!-- timeline of us (added work at same company) -->
+        <div class="card">
+            <h2>🕰️ timeline of us</h2>
+            <div class="timeline-grid">
+                <div class="timeline-item"><i class="fas fa-heart"></i> <span>day 1 — butterflies at lunch (Ethiopian
+                        food)</span></div>
+                <div class="timeline-item"><i class="fas fa-film"></i> <span>day 1 (later) — cinema magic +
+                        snacks</span></div>
+                <div class="timeline-item"><i class="fas fa-briefcase"></i> <span>month 1 — same company: you market, I
+                        code</span></div>
+                <div class="timeline-item"><i class="fas fa-infinity"></i> <span>today — still choosing you (and our
+                        inside jokes)</span></div>
+            </div>
+        </div>
 
-    function showLine() {
-      if (i < lines.length) {
-        introEl.style.opacity = '0';
-        setTimeout(() => {
-          introEl.innerText = lines[i];
-          introEl.style.opacity = '1';
-        }, 200);
-        i++;
-        setTimeout(showLine, 2000);
-      } else {
-        document.getElementById("introScreen").style.display = "none";
-        document.getElementById("login").classList.remove("hidden");
-      }
-    }
-    showLine();
+        <!-- open when you doubt yourself -->
+        <div class="card">
+            <h2>💌 open when you doubt yourself</h2>
+            <button onclick="showMessage()"><i class="fas fa-envelope-open"></i> open letter</button>
+            <div id="secretMessage" class="hidden secret-note" style="margin-top: 2rem;">
+                <i class="fas fa-quote-left" style="opacity: 0.6;"></i>
+                <p>Your discipline inspires me.<br>Your dedication moves me.<br>Your cheerful heart makes everything
+                    lighter.</p>
+                <p>Keep building your body.<br>Keep building your dreams.<br>I’ll always be here, cheering the loudest.
+                </p>
+                <i class="fas fa-quote-right" style="opacity: 0.6; display: block; text-align: right;"></i>
+                <div style="margin-top: 1rem;">💪 forever your hype girl</div>
+            </div>
+        </div>
 
-    // ---- password check ----
-    window.checkPassword = function() {
-      const pwd = document.getElementById("password").value;
-      if (pwd === "0407") { // <<< CHANGE to his birthday DDMM
-        document.getElementById("login").classList.add("hidden");
-        document.getElementById("content").classList.remove("hidden");
-        startExperience();
-      } else {
-        document.getElementById("error").innerText = "💔 access denied · try again?";
-        confetti({ particleCount: 20, spread: 40, origin: { y: 0.6 }, colors: ['#ff4b2b', '#4b2bff'] });
-      }
-    };
+        <!-- final vault -->
+        <div class="card">
+            <h2>🔒 final vault</h2>
+            <button onclick="finalReveal()"><i class="fas fa-crown"></i> access final message</button>
+            <div id="finalMessage" class="hidden secret-note final-glow"
+                style="margin-top:2rem; border-left-color: #ff4d6d;">
+                <p>You’re not just strong in the gym.<br>You’re strong in character.</p>
+                <p>And somehow… out of everyone in this world,<br><span style="font-size: 2.5rem; ">💘 you chose
+                        me.</span></p>
+                <p style="font-size: 2.2rem; margin-top: 1rem;">Happy Birthday. I love you.</p>
+            </div>
+        </div>
+    </section>
 
-    // ---- start everything ----
-    function startExperience() {
-      // confetti love burst
-      confetti({ particleCount: 200, spread: 130, origin: { y: 0.5 }, colors: ['#ff8a9f', '#ffb6c1', '#ffffff'] });
-      typeWriter();
-      document.getElementById("loveBar").style.width = "100%";
-      startCountdown();
+    <script>
+        (function () {
+            // floating hearts generator
+            const heartContainer = document.getElementById('heartCanvas');
+            for (let i = 0; i < 35; i++) {
+                let heart = document.createElement('span');
+                heart.innerHTML = ['❤️', '🧡', '💖', '💗', '💓', '❤️‍🔥'][Math.floor(Math.random() * 6)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                heart.style.opacity = Math.random() * 0.4 + 0.1;
+                heartContainer.appendChild(heart);
+            }
 
-      // show cards on scroll
-      const cards = document.querySelectorAll(".card");
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-          }
-        });
-      }, { threshold: 0.2, rootMargin: "0px 0px -10px 0px" });
-      cards.forEach(c => observer.observe(c));
-    }
+            // intro lines (romantic + playful)
+            const lines = [
+                "for my favourite eyes only...",
+                "scanning elite human... ❤️",
+                "marketing brain detected 📈",
+                "accessing love protocol...",
+                "initializing birthday surprise"
+            ];
 
-    // ---- typewriter main title ----
-    function typeWriter() {
-      const text = "🎉 happy birthday, my favourite human 🎉";
-      let index = 0;
-      function type() {
-        if (index < text.length) {
-          document.getElementById("typeText").innerHTML += text.charAt(index);
-          index++;
-          setTimeout(type, 80);
-        }
-      }
-      type();
-    }
+            let i = 0;
+            const introEl = document.getElementById("introText");
 
-    // ---- music with fade ----
-    window.toggleMusic = function() {
-      const music = document.getElementById("bgMusic");
-      const musicSpan = document.getElementById("musicText");
-      if (music.paused) {
-        music.volume = 0;
-        music.play().catch(() => {});
-        let fade = setInterval(() => {
-          if (music.volume < 0.7) music.volume = Math.min(0.7, music.volume + 0.05);
-          else clearInterval(fade);
-        }, 150);
-        musicSpan.innerText = 'now playing';
-      } else {
-        let fade = setInterval(() => {
-          if (music.volume > 0.05) music.volume -= 0.05;
-          else {
-            music.pause();
-            clearInterval(fade);
-          }
-        }, 100);
-        musicSpan.innerText = 'our song';
-      }
-    };
+            function showLine() {
+                if (i < lines.length) {
+                    introEl.style.opacity = '0';
+                    setTimeout(() => {
+                        introEl.innerText = lines[i];
+                        introEl.style.opacity = '1';
+                    }, 200);
+                    i++;
+                    setTimeout(showLine, 2000);
+                } else {
+                    document.getElementById("introScreen").style.display = "none";
+                    document.getElementById("login").classList.remove("hidden");
+                }
+            }
+            showLine();
 
-    // ---- countdown to next birthday (adjust year) ----
-    function startCountdown() {
-      const birthday = new Date("March 13, 2027 00:00:00").getTime(); // CHANGE if needed
-      setInterval(function () {
-        const now = new Date().getTime();
-        const distance = birthday - now;
-        if (distance < 0) {
-          document.getElementById("countdown").innerHTML = "🥳 it's your day! celebrate!";
-          return;
-        }
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        document.getElementById("countdown").innerHTML = `🎂 next legendary year in ${days} days ❤️`;
-      }, 1000);
-    }
+            // password check (change to his birthday DDMM)
+            window.checkPassword = function () {
+                const pwd = document.getElementById("password").value;
+                if (pwd === "0407") { // <<< CHANGE to his birthday DDMM
+                    document.getElementById("login").classList.add("hidden");
+                    document.getElementById("content").classList.remove("hidden");
+                    startExperience();
+                } else {
+                    document.getElementById("error").innerText = "💔 access denied · try again?";
+                    confetti({ particleCount: 20, spread: 40, origin: { y: 0.6 }, colors: ['#ff4b2b', '#4b2bff'] });
+                }
+            };
 
-    // ---- reveal secret message with mini confetti ----
-    window.showMessage = function() {
-      document.getElementById("secretMessage").classList.remove("hidden");
-      confetti({ particleCount: 60, spread: 80, colors: ['#ff99aa', '#ffe6ea'] });
-    };
+            // start everything
+            function startExperience() {
+                confetti({ particleCount: 200, spread: 130, origin: { y: 0.5 }, colors: ['#ff8a9f', '#ffb6c1', '#ffffff'] });
+                typeWriter();
+                document.getElementById("loveBar").style.width = "100%";
+                startCountdown();
 
-    // ---- final vault + massive confetti ----
-    window.finalReveal = function() {
-      document.getElementById("finalMessage").classList.remove("hidden");
-      confetti({ particleCount: 400, spread: 160, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ffb3c6', '#f9e0e5'] });
-      // throw extra confetti from sides
-      setTimeout(() => {
-        confetti({ particleCount: 200, spread: 100, startVelocity: 25, origin: { x: 0, y: 0.5 } });
-        confetti({ particleCount: 200, spread: 100, startVelocity: 25, origin: { x: 1, y: 0.5 } });
-      }, 200);
-    };
+                // show cards on scroll
+                const cards = document.querySelectorAll(".card");
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("show");
+                        }
+                    });
+                }, { threshold: 0.2, rootMargin: "0px 0px -10px 0px" });
+                cards.forEach(c => observer.observe(c));
+            }
 
-    // ---- easter egg: "beastmode" ----
-    let typedKeys = "";
-    document.addEventListener("keydown", (e) => {
-      typedKeys += e.key.toLowerCase();
-      if (typedKeys.includes("beastmode")) {
-        alert("🔥 BEAST MODE ACTIVATED 🔥");
-        confetti({ particleCount: 600, spread: 200, colors: ['#ff4b2b', '#ffff00', '#ff88aa'] });
-        typedKeys = "";
-        // also make love bar glow like crazy
-        document.getElementById("loveBar")?.style.setProperty('box-shadow', '0 0 100px #ff0040');
-      }
-      if (typedKeys.length > 15) typedKeys = typedKeys.slice(-10);
-    });
+            // typewriter main title
+            function typeWriter() {
+                const text = "🎉 happy birthday, my favourite human 🎉";
+                let index = 0;
+                function type() {
+                    if (index < text.length) {
+                        document.getElementById("typeText").innerHTML += text.charAt(index);
+                        index++;
+                        setTimeout(type, 80);
+                    }
+                }
+                type();
+            }
 
-    // ---- simulate scroll reveal for cards already visible ----
-    setTimeout(() => {
-      const cards = document.querySelectorAll(".card");
-      cards.forEach(card => {
-        if (card.getBoundingClientRect().top < window.innerHeight * 0.9) {
-          card.classList.add("show");
-        }
-      });
-    }, 300);
+            // countdown to next birthday (adjust year)
+            function startCountdown() {
+                const birthday = new Date("March 13, 2027 00:00:00").getTime(); // CHANGE if needed
+                setInterval(function () {
+                    const now = new Date().getTime();
+                    const distance = birthday - now;
+                    if (distance < 0) {
+                        document.getElementById("countdown").innerHTML = "🥳 it's your day! celebrate!";
+                        return;
+                    }
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    document.getElementById("countdown").innerHTML = `🎂 next legendary year in ${days} days ❤️`;
+                }, 1000);
+            }
 
-  })();
-</script>
+            // reveal secret message with mini confetti
+            window.showMessage = function () {
+                document.getElementById("secretMessage").classList.remove("hidden");
+                confetti({ particleCount: 60, spread: 80, colors: ['#ff99aa', '#ffe6ea'] });
+            };
+
+            // final vault + massive confetti
+            window.finalReveal = function () {
+                document.getElementById("finalMessage").classList.remove("hidden");
+                confetti({ particleCount: 400, spread: 160, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ffb3c6', '#f9e0e5'] });
+                setTimeout(() => {
+                    confetti({ particleCount: 200, spread: 100, startVelocity: 25, origin: { x: 0, y: 0.5 } });
+                    confetti({ particleCount: 200, spread: 100, startVelocity: 25, origin: { x: 1, y: 0.5 } });
+                }, 200);
+            };
+
+            // easter egg: "beastmode"
+            let typedKeys = "";
+            document.addEventListener("keydown", (e) => {
+                typedKeys += e.key.toLowerCase();
+                if (typedKeys.includes("beastmode")) {
+                    alert("🔥 BEAST MODE ACTIVATED 🔥");
+                    confetti({ particleCount: 600, spread: 200, colors: ['#ff4b2b', '#ffff00', '#ff88aa'] });
+                    typedKeys = "";
+                    document.getElementById("loveBar")?.style.setProperty('box-shadow', '0 0 100px #ff0040');
+                }
+                if (typedKeys.length > 15) typedKeys = typedKeys.slice(-10);
+            });
+
+            // initial scroll reveal
+            setTimeout(() => {
+                const cards = document.querySelectorAll(".card");
+                cards.forEach(card => {
+                    if (card.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                        card.classList.add("show");
+                    }
+                });
+            }, 300);
+
+        })();
+    </script>
 </body>
+
 </html>
