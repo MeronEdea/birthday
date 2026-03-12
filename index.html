@@ -12,384 +12,320 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        :root {
-            --rose: #ff8a9f;
-            --ember: #ff4b2b;
-            --deep: #1e1a2f;
-            --glass: rgba(255, 255, 255, 0.06);
-            --heartbeat: #ff416c;
-            --glow: rgba(255, 75, 92, 0.3);
-            --font-serif: 'Quicksand', sans-serif;
-            --font-display: 'Inter', sans-serif;
-            --ethio-green: #1eb53a;
-            --ethio-yellow: #fcdd09;
-            --ethio-red: #da121a;
-        }
+    :root {
+      --rose: #ff8a9f;
+      --ember: #ff4b2b;
+      --deep: #1e1a2f;
+      --glass: rgba(255, 255, 255, 0.06);
+      --heartbeat: #ff416c;
+      --glow: rgba(255, 75, 92, 0.3);
+      --font-serif: 'Quicksand', sans-serif;
+      --font-display: 'Inter', sans-serif;
+    }
 
-        body {
-            font-family: var(--font-serif);
-            background: radial-gradient(circle at 10% 30%, #231b2e, #0f0c1f);
-            color: #f0eef7;
-            text-align: center;
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-        }
+    body {
+      font-family: var(--font-serif);
+      background: radial-gradient(circle at 10% 30%, #231b2e, #0f0c1f);
+      color: #f0eef7;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
 
-        /* floating Ethiopian coffee & hearts */
-        .floating-ethio {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
+    /* floating hearts background */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        .floating-ethio span {
-            position: absolute;
-            color: rgba(255, 215, 0, 0.2);
-            font-size: 2.2rem;
-            animation: floatEthio 22s linear infinite;
-            user-select: none;
-        }
+    .floating-hearts span {
+      position: absolute;
+      color: rgba(255, 120, 150, 0.25);
+      font-size: 1.8rem;
+      animation: float 20s linear infinite;
+      user-select: none;
+    }
 
-        @keyframes floatEthio {
-            0% {
-                transform: translateY(110vh) rotate(0deg);
-                opacity: 0;
-            }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
 
-            15% {
-                opacity: 0.5;
-            }
+    section {
+      padding: 5rem 1.5rem;
+      position: relative;
+      z-index: 5;
+    }
 
-            100% {
-                transform: translateY(-20vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
+    .hidden {
+      display: none !important;
+    }
 
-        section {
-            padding: 5rem 1.5rem;
-            position: relative;
-            z-index: 5;
-        }
+    /* INTRO – with glitchy vibe */
+    #introScreen {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: radial-gradient(ellipse at center, #1f1a30, #0b0712);
+      z-index: 100;
+      position: relative;
+    }
 
-        .hidden {
-            display: none !important;
-        }
+    #introText {
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px var(--rose), 0 0 20px #ff4b2b;
+      border-right: 3px solid var(--rose);
+      white-space: nowrap;
+      overflow: hidden;
+      animation: caretBlink 0.8s step-end infinite;
+      max-width: fit-content;
+      padding: 0 1rem;
+    }
 
-        /* INTRO – with ethiopian flag overlay */
-        #introScreen {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            background: radial-gradient(ellipse at center, #1f1a30, #0b0712);
-            z-index: 100;
-            position: relative;
-        }
+    @keyframes caretBlink {
+      50% { border-color: transparent; }
+    }
 
-        #introText {
-            font-size: clamp(1.8rem, 6vw, 3.2rem);
-            font-weight: 500;
-            letter-spacing: 3px;
-            text-shadow: 0 0 10px var(--ethio-yellow), 0 0 20px var(--ethio-red);
-            border-right: 3px solid var(--ethio-green);
-            white-space: nowrap;
-            overflow: hidden;
-            animation: caretBlink 0.8s step-end infinite;
-            max-width: fit-content;
-            padding: 0 1rem;
-            color: #fff8e7;
-        }
+    /* CARDS – elegant glass + reveal */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 200, 210, 0.15);
+      border-radius: 3rem 2rem 3rem 2rem;
+      padding: 2.5rem 2rem;
+      margin: 2.5rem auto;
+      max-width: 780px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 140, 160, 0.1) inset;
+      transform: translateY(40px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.7s ease, box-shadow 0.4s;
+    }
 
-        @keyframes caretBlink {
-            50% {
-                border-color: transparent;
-            }
-        }
+    .card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
-        /* CARDS – elegant glass + reveal with ethiopian accent border */
-        .card {
-            background: var(--glass);
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            border-radius: 3rem 2rem 3rem 2rem;
-            padding: 2.5rem 2rem;
-            margin: 2.5rem auto;
-            max-width: 780px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(218, 18, 26, 0.15) inset;
-            transform: translateY(40px) scale(0.96);
-            opacity: 0;
-            transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.7s ease, box-shadow 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
+    .card:hover {
+      box-shadow: 0 40px 80px var(--glow), 0 0 0 2px rgba(255, 188, 193, 0.3) inset;
+    }
 
-        /* subtle ethiopian pattern overlay */
-        .card::before {
-            content: "☕⚱️⚱️";
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            font-size: 8rem;
-            opacity: 0.02;
-            transform: rotate(15deg);
-            pointer-events: none;
-            font-family: 'Inter', sans-serif;
-        }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      background: linear-gradient(135deg, #ffe6ea, #ffb6c1, #ff8a9f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 4px 6px #00000050);
+    }
 
-        .card.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.2rem 2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      letter-spacing: -0.5px;
+    }
 
-        .card:hover {
-            box-shadow: 0 40px 80px rgba(218, 18, 26, 0.2), 0 0 0 2px rgba(254, 223, 0, 0.3) inset;
-        }
+    .heart-icon {
+      color: #ff7080;
+      margin: 0 0.3rem;
+      animation: pulse 1.5s infinite;
+    }
 
-        h1 {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: clamp(2.2rem, 8vw, 4rem);
-            background: linear-gradient(135deg, #1eb53a, #fcdd09, #da121a);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
-            filter: drop-shadow(0 4px 6px #00000050);
-        }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
 
-        h2 {
-            font-size: 2.2rem;
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            background: rgba(30, 181, 58, 0.15);
-            padding: 0.2rem 2rem;
-            border-radius: 40px;
-            backdrop-filter: blur(4px);
-            letter-spacing: -0.5px;
-            border: 1px solid #fcdd0960;
-            color: #fcdd09;
-        }
+    input {
+      background: rgba(10, 8, 20, 0.7);
+      border: 2px solid #ff99aa;
+      border-radius: 50px;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      color: white;
+      text-align: center;
+      outline: none;
+      width: 220px;
+      backdrop-filter: blur(4px);
+      transition: 0.3s;
+    }
 
-        .heart-icon {
-            color: #da121a;
-            margin: 0 0.3rem;
-            animation: pulse 1.5s infinite;
-        }
+    input:focus {
+      border-color: #ff4b2b;
+      box-shadow: 0 0 20px #ff416c;
+    }
 
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
+    button {
+      background: linear-gradient(145deg, #ff4b2b, #ff7080);
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2.4rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: white;
+      margin: 1rem 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px #220000;
+      transition: 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
 
-            50% {
-                transform: scale(1.2);
-            }
-        }
+    button:hover {
+      transform: scale(1.07) translateY(-3px);
+      filter: brightness(1.15);
+      box-shadow: 0 16px 30px #ff4b2b80;
+    }
 
-        input {
-            background: rgba(10, 8, 20, 0.7);
-            border: 2px solid #da121a;
-            border-radius: 50px;
-            padding: 1rem 2rem;
-            font-size: 1.2rem;
-            color: white;
-            text-align: center;
-            outline: none;
-            width: 220px;
-            backdrop-filter: blur(4px);
-            transition: 0.3s;
-        }
+    /* love bar */
+    .love-bar-container {
+      height: 24px;
+      width: 90%;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 40px;
+      margin: 1.5rem auto 1rem;
+      border: 1px solid #ff99aa40;
+      overflow: hidden;
+    }
 
-        input:focus {
-            border-color: #fcdd09;
-            box-shadow: 0 0 20px #1eb53a;
-        }
+    .love-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffb3b3, #ff4d6d, #ff1e4d);
+      border-radius: 40px;
+      transition: width 2.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 30px #ff6070;
+    }
 
-        button {
-            background: linear-gradient(145deg, #1eb53a, #da121a);
-            border: none;
-            border-radius: 60px;
-            padding: 0.9rem 2.4rem;
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: white;
-            margin: 1rem 0.5rem;
-            cursor: pointer;
-            box-shadow: 0 8px 18px #220000;
-            transition: 0.2s ease;
-            border: 1px solid #fcdd09;
-        }
+    /* timeline + gallery */
+    .timeline-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      text-align: left;
+      font-size: 1.3rem;
+    }
 
-        button:hover {
-            transform: scale(1.07) translateY(-3px);
-            filter: brightness(1.15);
-            box-shadow: 0 16px 30px #da121a80;
-        }
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px dashed #ff99aa30;
+      padding-bottom: 0.8rem;
+    }
 
-        /* love bar with ethiopian colors */
-        .love-bar-container {
-            height: 24px;
-            width: 90%;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 40px;
-            margin: 1.5rem auto 1rem;
-            border: 1px solid #fcdd0940;
-            overflow: hidden;
-        }
+    .timeline-item i {
+      width: 2rem;
+      color: #ff8a9f;
+    }
 
-        .love-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #1eb53a, #fcdd09, #da121a);
-            border-radius: 40px;
-            transition: width 2.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 0 30px #fcdd09;
-        }
+    /* memory polaroids */
+    .memory-wall {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
 
-        /* timeline + gallery */
-        .timeline-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            text-align: left;
-            font-size: 1.3rem;
-        }
+    .polaroid {
+      background: #1f1a2e;
+      padding: 0.8rem 0.8rem 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 30px #00000080;
+      transform: rotate(0deg) scale(0.95);
+      transition: 0.25s;
+      border: 1px solid #ffb0bb;
+      width: 140px;
+    }
 
-        .timeline-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            border-bottom: 1px dashed #da121a60;
-            padding-bottom: 0.8rem;
-        }
+    .polaroid:hover {
+      transform: rotate(1deg) scale(1.02);
+      border-color: #ff99aa;
+    }
 
-        .timeline-item i {
-            width: 2rem;
-            color: #fcdd09;
-        }
+    .polaroid .photo {
+      height: 120px;
+      background: linear-gradient(145deg, #332e48, #1d1830);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
 
-        /* memory polaroids */
-        .memory-wall {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
+    .polaroid .caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
 
-        .polaroid {
-            background: #1f1a2e;
-            padding: 0.8rem 0.8rem 1.5rem;
-            border-radius: 20px;
-            box-shadow: 0 20px 30px #00000080;
-            transform: rotate(0deg) scale(0.95);
-            transition: 0.25s;
-            border: 1px solid #fcdd09;
-            width: 140px;
-        }
+    /* countdown pill */
+    .countdown-pill {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 1rem auto 2rem;
+      border: 1px solid #ffa5b9;
+      font-size: 1.3rem;
+    }
 
-        .polaroid:hover {
-            transform: rotate(1deg) scale(1.02);
-            border-color: #da121a;
-        }
+    /* secret message reveal */
+    .secret-note {
+      background: rgba(20, 10, 25, 0.8);
+      border-left: 6px solid #ff8a9f;
+      border-radius: 30px 12px 30px 12px;
+      padding: 2rem;
+      font-size: 1.3rem;
+      line-height: 1.8;
+      transition: 0.4s;
+    }
 
-        .polaroid .photo {
-            height: 120px;
-            background: linear-gradient(145deg, #332e48, #1d1830);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
+    /* final vault message */
+    .final-glow {
+      font-size: 1.8rem;
+      background: linear-gradient(145deg, #ffe6ea, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      color: #000;
+    }
 
-        .polaroid .caption {
-            margin-top: 10px;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* countdown pill */
-        .countdown-pill {
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(10px);
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
-            display: inline-block;
-            margin: 1rem auto 2rem;
-            border: 1px solid #1eb53a;
-            font-size: 1.3rem;
-            color: #fcdd09;
-        }
-
-        /* secret message reveal */
-        .secret-note {
-            background: rgba(20, 10, 25, 0.9);
-            border-left: 6px solid #da121a;
-            border-radius: 30px 12px 30px 12px;
-            padding: 2rem;
-            font-size: 1.3rem;
-            line-height: 1.8;
-            transition: 0.4s;
-            color: #f0eef7;
-        }
-
-        /* final vault message - ethiopian colors visible */
-        .final-glow {
-            font-size: 1.8rem;
-            background: linear-gradient(145deg, #1eb53a, #fcdd09, #da121a);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-            color: #000;
-            /* fallback */
-        }
-
-        /* mobile */
-        @media (max-width: 550px) {
-            .card {
-                padding: 2rem 1.2rem;
-            }
-
-            h2 {
-                font-size: 1.8rem;
-            }
-
-            .timeline-item {
-                font-size: 1.1rem;
-            }
-
-            .polaroid {
-                width: 120px;
-            }
-        }
-
-        /* amharic word styling */
-        .amharic {
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            letter-spacing: 1px;
-            background: rgba(255, 215, 0, 0.1);
-            padding: 0.2rem 0.8rem;
-            border-radius: 30px;
-            display: inline-block;
-            margin: 0.5rem 0;
-        }
-    </style>
+    /* mobile */
+    @media (max-width: 550px) {
+      .card { padding: 2rem 1.2rem; }
+      h2 { font-size: 1.8rem; }
+      .timeline-item { font-size: 1.1rem; }
+      .polaroid { width: 120px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -669,4 +605,5 @@
 </body>
 
 </html>
+
 
